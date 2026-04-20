@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="src/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <style>
+    html,
+    body {
+      position: relative;
+      height: 100%;
+    }
+
+    body {
+      background: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .swiper {
+      --swiper-navigation-color: #b5b5b5;
+      --swiper-navigation-size: 16px;
+      width: 100%;
+      max-width: 1200px;
+      height: 450px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .swiper-slide {
+      text-align: left;
+      font-size: 18px;
+      background: #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 50px;
+    }
+
+    .slide-content {
+      max-width: 50%; 
+    }
+
+    .swiper-slide button {
+      background: white;
+      color: #ef4444; 
+      padding: 15px 15px;
+      border-radius: 15px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      font-size: 16px;
+    }
+
+    .swiper-slide h1 {
+      font-weight: 700; 
+      font-size: 40px; 
+      line-height: 1.1; 
+      color: #282b2d;
+      margin-bottom: 10px;
+    }
+
+    .swiper-slide p {
+      font-weight: normal;
+      color: #6b7280; 
+      margin-bottom: 25px;
+      padding-left: 20px;
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 80%;
+      height: 80%;
+      object-fit: cover;
+    }
+    .swiper .swiper-button-next,
+    .swiper .swiper-button-prev {
+      background-color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .swiper.mySwiper .swiper-button-next::after,
+    .swiper.mySwiper .swiper-button-prev::after {
+      color: #b5b5b5; 
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .swiper .swiper-button-prev {
+      left: 20px;
+    }
+
+    .swiper .swiper-button-next {
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hidden lg:block w-full border-b border-gray-200">
+    <div class="max-w-[1200px] mx-auto flex items-center justify-between px-8 py-2  text-sm font-medium text-gray-500">
+  
+      <nav class=" flex gap-8">
+        <a href="#" class="border-b-2 border-red-600 pb-4  -mb-4">Fiziki</a>
+        <a href="#" >Biznes</a>
+        <a href="#" >Invest</a>
+        <a href="#" >Private</a>
+      </nav>
+
+      <div class="flex items-center gap-6">
+        <span class="text-xs text-gray-400">
+          'Birbank' brendi 'Kapital Bank' ASC-nin əmtəə nişanıdır.
+        </span>
+
+        <button class="bg-red-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Xidmət şəbəkəsi</span> 
+        </button>
+
+        <div class="flex gap-2">
+          <a href="#">EN</a>
+          <a href="#">RU</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <nav>
+    <div class="max-w-[1200px] mx-auto flex justify-between items-center px-6 py-4  bg-white mt-6 ">
+      <div class="flex items-center">
+        <img src="img/birbank.png" alt="Birbank Logo" class="h-8">
+      </div>
+
+      <div class="hidden lg:flex space-x-6 text-gray-500 font-medium text-sm">
+        <a href="#" >Kartlar</a>
+        <a href="#" >Kreditlər</a>
+        <a href="#" >Əmanətlər</a>
+        <a href="#" >İstiqraz</a>
+        <a href="#" >Pul köçürmələri</a>
+        <a href="#" >Partnyorlar</a>
+        <a href="#" >Kampaniyalar</a>
+        <a href="#" >Xəbərlər</a>
+      </div>
+
+      <div class="lg:hidden mr-4">
+        <button class="bg-red-500 p-2 text-white">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-[1200px] mx-auto px-10 lg:px-0 bg-[#f8fafc]">
+    <div class="swiper mySwiper w-full h-[400px] lg:h-[450px] mt-10 rounded-2xl overflow-hidden">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide flex flex-row justify-between items-center bg-[#f1f5f9] p-8 lg:p-12">
+          <div class="slide-content max-w-[60%] lg:max-w-[50%]">
+            <h1>Yığım hesabı ilə 5000 AZN səyahət kuponu</h1>
+            <p>"Səyahət" hədəfinə ən çox yığım edən qazanacaq</p>
+            <button class="text-gray-500">Ətraflı →</button>
+          </div>
+          <div class="slide-image">
+            <img src="img/slider1.png">
+          </div>
+        </div>
+
+        <div class="swiper-slide flex flex-row justify-between items-center bg-[#f1f5f9] p-8 lg:p-12">
+          <div class="slide-content max-w-[60%] lg:max-w-[50%]">
+            <h1>Az faizli yaz krediti</h1>
+            <p>Cari faizlərimizə 6%-dək endirim</p>
+            <div class="flex gap-4">
+              <button class="text-gray-500">Kredit götür →</button>
+              <button class="text-gray-500">Ətraflı →</button>
+            </div>
+          </div>
+          <div class="slide-image px-6 ">
+            <img src="img/slider2.png" />
+          </div>
+        </div>
+
+        <div class="swiper-slide flex flex-row justify-between items-center bg-[#f1f5f9] p-8 lg:p-12">
+          <div class="slide-content max-w-[60%] lg:max-w-[50%]">
+            <h1>Qazandıran bahar kampaniyası</h1>
+            <p>Birbank taksit kartı ilə 50-dək bonus qazan!</p>
+            <button class="text-gray-500">Ətraflı →</button>
+            <button class="text-gray-500">Sifariş et →</button>
+          </div>
+          <div class="slide-image">
+            <img src="img/slider3.png">
+          </div>
+        </div>
+
+        <div class="swiper-slide flex flex-row justify-between items-center bg-[#f1f5f9] p-8 lg:p-12">
+          <div class="slide-content max-w-[60%] lg:max-w-[50%]">
+            <h1>Qarşınızda yeni Birbank Platinum kartlarımız</h1>
+            <p>Üstünlükdən yararlan</p>
+            <button class="text-gray-500">Ətraflı →</button>
+          </div>
+          <div class="slide-image">
+            <img src="img/slider4.png">
+          </div>
+        </div>
+
+        <div class="swiper-slide flex flex-row justify-between items-center bg-[#f1f5f9] p-8 lg:p-12">
+          <div class="slide-content max-w-[60%] lg:max-w-[50%]">
+            <h1>Onlayn kredit 5%-dək daha sərfəli</h1>
+            <p>50000 ₼-dək nağd pulu indi əldə et</p>
+            <button class="text-gray-500">Krediti götür →</button>
+          </div>
+          <div class="slide-image">
+            <img src="img/slider5.png">
+          </div>
+        </div>
+
+        <div class="swiper-slide flex flex-row justify-between items-center bg-[#f1f5f9] p-8 lg:p-12">
+          <div class="slide-content max-w-[60%] lg:max-w-[50%]">
+            <h1>Rahat və kommisiyassız köçür</h1>
+            <p>Birbank debet kartları arasında pul köçürərkən əlavə xərcin çıxmayacaq</p>
+            <button class="text-gray-500">Ətraflı →</button>
+          </div>
+          <div class="slide-image">
+            <img src="img/slider6.png">
+          </div>
+        </div>
+
+        <div class="swiper-slide flex flex-row justify-between items-center bg-[#f1f5f9] p-8 lg:p-12">
+          <div class="slide-content max-w-[60%] lg:max-w-[50%]">
+            <h1>Qafaqazın ilk tam inteqrasiyalı rəqəmsal platforması</h1>
+            <button class="text-gray-500">Ətraflı →</button>
+          </div>
+          <div class="slide-image">
+            <img src="img/slider7.png">
+          </div>
+        </div>
+
+        <div class="swiper-slide flex flex-row justify-between items-center bg-[#f1f5f9] p-8 lg:p-12">
+          <div class="slide-content max-w-[60%] lg:max-w-[50%]">
+            <h1>Dələduzu necə tanımaq olar</h1>
+            <button class="text-gray-500">Ətraflı →</button>
+          </div>
+          <div class="slide-image">
+            <img src="img/slider8.webp">
+          </div>
+        </div>
+
+      </div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+
+    </div>
+  
+
+
+
+
+  <div class="grid grid-cols-1  lg:grid-cols-6 gap-6 mt-10 px-4 lg:px-16">
+
+    <div class="lg:col-span-3 bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex flex-row justify-between">
+      <div class="max-w-[60%]">
+        <h3 class="font-bold text-xl">Birbank Star kartı</h3>
+        <p class="text-gray-400 text-sm mt-2">Üstünlüklərlə dolu bu kartla ürəyincə xərclə,məbləği ay sonu geri qaytardıqda əlavə heç nə ödəmə</p>
+      </div>
+      <img src="img/card1.webp" class="w-20 self-end">
+    </div>
+
+    <div class="lg:col-span-3 bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between ">
+      <div class="max-w-[60%]">
+        <h3 class="font-bold text-xl">Nağd pul krediti</h3>
+        <p class="text-gray-400 text-sm mt-2">50 000 AZN-dək krediti sərfəli şərtlərlə,asanlıqla və çox qısa zamanda əldə et</p>
+      </div>
+      <img src="img/card2.webp" class="w-20 self-end">
+    </div>
+
+    <div class="lg:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between ">
+      <div class="max-w-[60%]">
+        <h3 class="font-bold text-xl">İstiqraz</h3>
+        <p class="text-gray-400 text-sm mt-2">Yüksək gəlirli və etibarlı,istiqrarlarımıza yatırım etməklə daha çox gəlir qazana bilərsən</p>
+      </div>
+      <img src="img/card3.webp" class="w-20 self-end">
+    </div>
+
+    <div class="lg:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between ">
+      <div class="max-w-[60%]">
+        <h3 class="font-bold text-xl">Depozit</h3>
+        <p class="text-gray-400 text-sm mt-2">Birbank tətbiqi ilə depozit yatır,gəlirini yüksək faizlə artır</p>
+      </div>
+      <img src="img/card4.webp" class="w-20 self-end">
+    </div>
+
+    <div class="lg:col-span-2 bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between ">
+      <div class="max-w-[60%]">
+        <h3 class="font-bold text-xl">Birbank Cashback kartı</h3>
+        <p class="text-gray-400 text-sm mt-2">Bu kart sənə bol-bol bonus,ödənişlərinə rahatlıq gətirəcək</p>
+      </div>
+      <img src="img/card5.webp" class="w-20 self-end">
+    </div>
+    
+
+    
+
+  </div>
+  </div>
+      
+
+
+
+
+
+  <div class="flex flex-col items-center text-center py-6">
+    <h1 class="text-6xl mt-16 font-bold text-black max-w-2xl">
+    Yenilənmiş mobil
+    </h1>
+    <h1 class="text-6xl  font-bold text-black max-w-2xl">
+    tətbiqimiz hər zaman
+    </h1>
+    <h1 class="text-6xl  font-bold text-black max-w-2xl">
+    xidmətindədir.
+    </h1>
+    
+    <p class="text-black text-xl">
+      iOS və Android əməliyyat sistemlərində mövcuddur.
+    </p>
+  </div>
+
+
+  <div class="w-full mt-10 p-6 bg-white rounded-xl relative overflow-hidden flex flex-col items-center min-h-[600px]">
+    <img src="img/background.png"  class="hidden lg:block absolute left-0 top-0 w-full h-full object-cover"/>
+
+    <div class="relative flex justify-center items-center gap-20 w-full">
+
+      <div class="flex flex-col gap-3">
+
+        <a href="#" class="bg-black text-white flex items-center gap-3 p-3 rounded-lg">
+          <i class="fa-brands fa-app-store"></i>
+          <div>
+            <p class="font-bold">App Store</p>
+            <p class="text-xs text-gray-400">mobil tətbiqi yüklə</p>
+          </div>
+        </a>
+
+        <a href="#" class="bg-black text-white flex items-center gap-3 p-3 rounded-lg">
+          <i class="fa-brands fa-google-play"></i>
+          <div>
+            <p class="font-bold">Google Play</p>
+            <p class="text-xs text-gray-400">mobil tətbiqi yüklə</p>
+          </div>
+        </a>
+
+      </div>
+
+      <img src="img/qrcode.webp" class="w-24 h-24">
+
+    </div>
+    <div class="absolute bottom-0 flex justify-center">
+      <img src="img/phone.webp" class="w-90">
+    </div>
+  </div>
+
+
+  <section class="max-w-[1200px] mx-auto bg-white py-12 px-4">
+
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+      <h2 class="text-3xl font-bold text-slate-800">Faydasını hesabla</h2>
+      
+      <div class="flex gap-2 bg-gray-200/50 p-1 rounded-2xl">
+        <div class="bg-[#2d3135] text-white px-6 py-2 rounded-xl text-sm font-medium">
+          Nağd kredit
+        </div>
+        <div class="text-gray-500 px-6 py-2 rounded-xl text-sm font-medium">
+          Birbank kartı
+        </div>
+        <div class="text-gray-500 px-6 py-2 rounded-xl text-sm font-medium">
+          Depozit
+        </div>
+      </div>
+    </div>
+  
+  <div class="max-w-[1200px] mx-auto bg-[#f1f5f9] rounded-[20px] p-4 md:p-12">
+    
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-700 mb-4">Nağd krediti hesabla</h3>
+        
+        <div class="bg-white p-2 rounded-2xl shadow-sm border border-gray-50">
+          <p class="text-gray-400 text-[10px] font-bold uppercase mb-1">Məbləğ</p>
+          <div class="text-2xl font-bold text-slate-800 mb-4">10 000</div>
+          <input type="range" min="300" max="50000" value="10000" class="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-500">
+        </div>
+
+        <div class="bg-white p-2 rounded-2xl shadow-sm border border-gray-50">
+          <p class="text-gray-400 text-[10px] font-bold uppercase mb-1">Faiz</p>
+          <div class="text-2xl font-bold text-slate-800 mb-4">11</div>
+          <input type="range" min="10" max="25" value="11" class="w-full h-1 bg-gray-200 rounded-lg   accent-red-500">
+        </div>
+
+        <div class="bg-white p-2 rounded-2xl shadow-sm border border-gray-50">
+          <p class="text-gray-400 text-[10px] font-bold uppercase mb-1">Müddət (Ay)</p>
+          <div class="text-2xl font-bold text-slate-800 mb-4">3</div>
+          <input type="range" min="3" max="59" value="3" class="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-500">
+        </div>
+      </div>
+
+      <div class="bg-white p-10  flex flex-col justify-between border border-gray-50 shadow-sm ">
+        
+        <div class="flex items-center gap-5">
+          <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center text-red-500 text-xl font-bold"><img src="img/ayliqodenis.svg" /> </div>
+          <div>
+            <div class="text-4xl font-bold text-slate-800">3394.63 ₼</div>
+            <p class="text-black font-bold text-[10px] mt-1 uppercase">Aylıq ödəniş</p>
+          </div>
+        </div>
+
+        <div class="mt-12">
+          <div class="flex gap-2 text-gray-400 mb-8">
+            <span class="text-sm font-bold">ⓘ</span>
+            <p class="text-[11px] leading-tight italic">Müştərilərimizə asanlıqla əldə edə biləcəkləri taksit kartı təklif edirik.</p>
+          </div>
+
+          <button class="w-full bg-[#ef4444] text-white py-5 rounded-2xl font-bold text-lg hover:bg-red-600  transition-all shadow-lg shadow-red-100">
+            Sifariş et
+          </button>
+        </div>
+
+      </div>
+    </div> </div> </section>
+
+    <div class="px-4">
+
+  <div class="px-4">
+
+  <div class="max-w-[1200px] mx-auto bg-[#212529] rounded-[20px] relative overflow-hidden flex flex-col md:flex-row items-center p-6 md:p-12 w-full h-[300px] md:h-[350px]">
+
+    <div class="w-full md:w-3/4 text-left ">
+      <h2 class="text-white text-sm md:text-4xl font-medium mb-2 md:mb-4">
+        Birbank kartları ilə xüsusi təklif və imkanlardan yararlan
+      </h2>
+      <h2 class="text-white text-sm md:text-4xl font-bold mb-2 md:mb-4">
+        
+      </h2>
+      
+      <p class="text-white text-[4px] md:text-sm mb-4 md:mb-6 max-w-[180px] md:max-w-[300px]">
+        Visa və MasterCard® beynəlxalq ödəniş sistemlərini dəstəkləyən kartlarla dünyanın istənilən yerində ödənişlər etmək imkanına sahib ol.
+      </p>
+      
+      <button class="bg-white text-black px-4 py-2 md:px-6 md:py-3 rounded-xl font-bold text-xs md:text-base">
+        Daha ətraflı >
+      </button>
+    </div>
+
+    <div class="absolute bottom-0 right-0 md:relative w-1/2 md:w-3/5 h-full flex justify-end items-end">
+      <img src="img/birbankcard.webp" class="h-[80%] md:h-full object-contain translate-y-2 translate-x-2">
+    </div>
+
+  </div>
+
+</div>
+  <br />
+  <br />
+  <br />
+
+
+
+
+
+
+  <div class="max-w-[1200px] mx-auto p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+  
+  <div class="order-1 bg-[#fff5f5] p-8 rounded-3xl flex justify-between items-center h-[250px]">
+    <div class="max-w-[200px]">
+      <h2 class="text-3xl font-bold mb-4">Onlayn kredit</h2>
+      <p class="text-gray-500 text-sm mb-6">Krediti banka gəlmədən və növbə gözləmədən əldə et</p>
+      <a href="#" class="text-red-500 font-bold">Sifariş et →</a>
+    </div>
+    <img src="img/onlaynkredit.webp" class="w-40 object-contain">
+  </div>
+
+  <div class="order-2 md:order-none md:col-start-2 md:row-start-1 md:row-span-2 relative rounded-3xl overflow-hidden h-[400px] md:h-full min-h-[524px]">
+    <img src="img/kampaniyalar.webp" class="absolute w-full h-full object-cover">
+    <div class="relative p-10 text-white">
+      <h2 class="text-4xl font-bold mb-4">Kampaniyalar</h2>
+      <p class="text-white text-lg max-w-[300px] mb-8">Sərfəli təklif və endirimlərimizi vaxt itirmədən dəyərləndir</p>
+      <button class="mt-[240px] bg-white text-red-500 px-6 py-3 rounded-xl font-bold ">
+        Daha ətraflı →
+      </button>
+    </div>
+  </div>
+
+  <div class="order-3 bg-[#f8fafc] p-8 rounded-3xl flex justify-between items-center h-[250px]">
+    <div class="max-w-[200px]">
+      <h2 class="text-3xl font-bold mb-4">Depozit</h2>
+      <p class="text-gray-500 text-sm mb-6">İstər filialda, istərsə də onlayn depozit yerləşdir, qazancını çoxalt</p>
+      <a href="#" class="text-red-500 font-bold">Sifariş et →</a>
+    </div>
+    <img src="img/depozit.webp" class="w-40 object-contain">
+  </div>
+
+</div>
+
+
+
+<div class="max-w-[1200px] mx-auto p-4 md:p-6">
+  
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold">Xəbərlər</h2>
+    <a href="#" class="text-red-500 text-sm font-semibold">Bütün xəbərlər →</a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    
+    <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm">
+      <img src="img/xeberler1.png" class="w-full h-52 object-cover">
+      <div class="p-6">
+        <h3 class="font-bold text-lg mb-4 leading-tight">Birbank-ın "Səyahət marafonu" kampaniyası ilə dünyanı kəşf edin</h3>
+        <p class="text-gray-400 text-xs">2026-04-14</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm">
+      <img src="img/xeberler2.png" class="w-full h-52 object-cover">
+      <div class="p-6">
+        <h3 class="font-bold text-lg mb-4 leading-tight">Birbank Invest-lə PAŞA Bank səhmdarı ol</h3>
+        <p class="text-gray-400 text-xs">2026-04-13</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm">
+      <img src="img/xeberler3.png" class="w-full h-52 object-cover">
+      <div class="p-6">
+        <h3 class="font-bold text-lg mb-4 leading-tight">Birbank-ın "Qazandıran bahar" kampaniyası ilə bonuslar qazan</h3>
+        <p class="text-gray-400 text-xs">2026-04-02</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+<section class="max-w-[1200px] mx-auto mt-12 px-4 lg:px-0">
+  <h2 class="text-3xl font-bold mb-8">Xidmətlər</h2>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <div class="lg:row-span-3 bg-white p-6 rounded-[24px] shadow-sm border border-gray-50">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold text-slate-800">Valyuta məzənnələri</h3>
+        <div class="flex bg-gray-100 p-1 rounded-xl">
+          <button class="bg-white px-4 py-1 rounded-lg text-sm font-bold shadow-sm">Alış</button>
+          <button class="px-4 py-1 text-sm text-gray-500">Satış</button>
+        </div>
+      </div>
+
+      <table class="w-full text-left border-separate border-spacing-y-4">
+        <thead>
+          <tr class="text-[10px] text-gray-400 uppercase font-bold">
+            <th>Valyuta</th>
+            <th>Mərkəzi Bank</th>
+            <th>Nağd</th>
+            <th>Nağdsız</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm font-bold text-slate-700">
+          <tr>
+            <td class="flex items-center gap-2"><img src="img/usd.svg" class="w-6"> USD</td>
+            <td>1.7000</td>
+            <td>1.6970</td>
+            <td>1.6990</td>
+          </tr>
+          <tr>
+            <td class="flex items-center gap-2"><img src="img/eur.svg" class="w-6"> EUR</td>
+            <td>2.0030</td>
+            <td>1.9780</td>
+            <td>1.9580</td>
+          </tr>
+          <tr>
+            <td class="flex items-center gap-2"><img src="img/gbp.svg" class="w-6"> GBP</td>
+            <td>2.2988</td>
+            <td>2.2538</td>
+            <td>2.2538</td>
+          </tr>
+          <tr>
+            <td class="flex items-center gap-2"><img src="img/rub.svg" class="w-6"> 100 RUB</td>
+            <td>2.2257</td>
+            <td>2.0300</td>
+            <td>1.7700</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div class="mt-8 flex justify-between items-center text-[10px] text-gray-400">
+        <p>Kurslar bu tarixdə təyin edilmişdir: 20-04-2026</p>
+        <a href="#" class="text-red-500 font-bold hover:underline">Bütün məzənnələr →</a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-2 flex flex-col gap-6">
+      
+      <div class="bg-gray-50 p-8 rounded-[24px] flex justify-between items-center group cursor-pointer hover:bg-white hover:shadow-md transition-all">
+        <div>
+          <h4 class="text-xl font-bold mb-2">Xidmət şəbəkəsi</h4>
+          <p class="text-gray-500 text-sm">Sənə ən yaxın filial və bankomatı tap</p>
+        </div>
+        <img src="img/xidmetsebekesi.webp" class="w-24">
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-[24px] flex justify-between items-center group cursor-pointer hover:bg-white hover:shadow-md transition-all">
+        <div>
+          <h4 class="text-xl font-bold mb-2">Necə etməli</h4>
+          <p class="text-gray-500 text-sm">Məhsul və xidmətlərimizdən daha rahat istifadə üçün təlimatlar burada</p>
+        </div>
+        <img src="img/neceetmeli.webp" class="w-24">
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-[24px] flex justify-between items-center group cursor-pointer hover:bg-white hover:shadow-md transition-all">
+        <div>
+          <h4 class="text-xl font-bold mb-2">Tez-tez verilən suallar</h4>
+          <p class="text-gray-500 text-sm">Ən çox verilən sualların cavablarını sənin üçün bir araya gətirdik</p>
+        </div>
+        <img src="img/suallar.webp" class="w-24">
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+  <footer class="w-full bg-[#1a1a1a] text-white p-8 lg:p-12 font-sans border-t border-gray-800">
+  <div class="max-w-[1440px] mx-auto">
+    
+    <div class="flex flex-col lg:flex-row justify-between gap-10">
+      
+      <div class="mb-4 lg:mb-0">
+        <img src="img/birbank.svg" class="h-20" />
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-3 text-sm">
+        <a href="#" class="text-white hover:underline">Kartlar</a>
+        <a href="#" class="text-white hover:underline">Partnyorlar</a>
+        <a href="#" class="text-white hover:underline">Kampaniyalar</a>
+        <a href="#" class="text-white hover:underline">Avtomobil krediti</a>
+        <a href="#" class="text-white hover:underline">Sığortalar</a>
+        <a href="#" class="text-white hover:underline">Haqqımızda</a>
+        <a href="#" class="text-white hover:underline">Xəbərlər</a>
+        <a href="#" class="text-white hover:underline">Tariflər</a>
+        <a href="#" class="text-white hover:underline">FAQ</a>
+        <a href="#" class="text-white hover:underline">Ninja</a>
+        <a href="#" class="text-white hover:underline">Birbank profilini sil</a>
+        <a href="#" class="text-white hover:underline">Ekosistem</a>
+        <a href="#" class="text-white hover:underline">Bloqlar</a>
+      </div>
+
+      <div class="flex items-start gap-4">
+        <div class="flex flex-col gap-3">
+          <div class="border border-white rounded-xl p-2 px-4 flex items-center gap-3 w-40 cursor-pointer hover:bg-white/5 transition">
+            <i class="fa-brands fa-app-store-ios text-red-600"></i>
+            <div>
+              <p class="text-xs font-bold text-white">App Store</p>
+              <p class="text-[9px] text-gray-400">mobil tətbiqi yüklə</p>
+            </div>
+          </div>
+          <div class="border border-white rounded-xl p-2 px-4 flex items-center gap-3 w-40 cursor-pointer hover:bg-white/5 transition">
+            <i class="fa-brands fa-google-play text-red-600"></i>
+            <div>
+              <p class="text-xs font-bold text-white">Google Play</p>
+              <p class="text-[9px] text-gray-400">mobil tətbiqi yüklə</p>
+            </div>
+          </div>
+        </div>
+        <div class="hidden lg:block  p-2">
+          <img src="img/qrcode2.png" alt="QR" class="w-24 h-24">
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-8 border-gray-800" />
+
+    <div class="flex flex-col lg:flex-row justify-between items-center gap-6 text-[11px]">
+      <p class="text-gray-400">© 2026 "Kapital Bank" ASC. Bütün hüquqlar qorunur.</p>
+      
+      <div class="flex flex-wrap justify-center items-center gap-6">
+        <a href="#" class="text-white hover:underline">Məxfilik sənədi</a>
+        
+        <div class="flex items-center gap-2 font-bold text-base text-white">
+          <span class="text-red-600"><i class="fa-solid fa-square-phone-flip"></i></span> 196
+        </div>
+
+        <div class="flex gap-4 text-lg text-gray-400">
+          <span><i class="fa-brands fa-square-facebook"></i></span>
+          <span><i class="fa-brands fa-instagram"></i></span>
+          <span><i class="fa-brands fa-youtube"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+ 
+
+
+  
+   
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+  <!-- Initialize Swiper -->
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+    });
+  </script>
+</body>
+</html>
